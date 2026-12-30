@@ -1,7 +1,21 @@
 {
-  "name": "mbti-test-demo",
+  "name": "mbti-quiz-demo",
   "private": true,
   "version": "1.0.0",
+  "description": "纯前端中文 MBTI 16型人格倾向测评 Demo（Vite + React），支持数据分离、5点量表、键盘快捷键、刷新续测与边界倾向分析。",
+  "homepage": "https://wy-data-30.github.io/mbti-quiz-demo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wy-data-30/mbti-quiz-demo.git"
+  },
+  "keywords": [
+    "mbti",
+    "personality-test",
+    "quiz",
+    "react",
+    "vite",
+    "chinese"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
