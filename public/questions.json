@@ -1,0 +1,562 @@
+[
+  {
+    "id": "Q01",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "在多人聚会或行业交流活动中，主动开启新话题通常会让我越来越有精神。"
+  },
+  {
+    "id": "Q02",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "了解一件新事物时，我更看重看得见、摸得着的事实和具体数据。"
+  },
+  {
+    "id": "Q03",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "做重要决定时，我会优先权衡客观利弊与逻辑一致性，而不是个人好恶。"
+  },
+  {
+    "id": "Q04",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "开始一项任务前，我习惯先列好清晰的步骤、时间节点和交付标准。"
+  },
+  {
+    "id": "Q05",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "连续参加多场社交活动后，我需要一段完全独处的安静时间来恢复精力。"
+  },
+  {
+    "id": "Q06",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "面对复杂现象时，我更感兴趣的是背后隐藏的规律与未来演变趋势。"
+  },
+  {
+    "id": "Q07",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "评估一个方案是否可行时，我会重点考虑它对相关人员感受与关系的影响。"
+  },
+  {
+    "id": "Q08",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "我喜欢为日程留出弹性空间，以便随时根据新灵感或突发机会调整安排。"
+  },
+  {
+    "id": "Q09",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "在小组讨论中，我通常倾向于先在心里把想法梳理完整，再开口发言。"
+  },
+  {
+    "id": "Q10",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "相比按部就班复现成熟做法，我更热衷于构思全新的概念或可能性。"
+  },
+  {
+    "id": "Q11",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "当朋友遇到挫折向我倾诉时，我第一反应是共情和安抚，而不是立刻分析对错。"
+  },
+  {
+    "id": "Q12",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "面对未最终敲定的事情，保持多种备选方案开放会让我感到自在而非焦虑。"
+  },
+  {
+    "id": "Q13",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "遇到棘手问题时，找人边聊边碰撞思路往往比一个人闷头琢磨更有效。"
+  },
+  {
+    "id": "Q14",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "我更信赖经过实践反复验证的方法，而不是尚停留在纸面的宏大设想。"
+  },
+  {
+    "id": "Q15",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "在团队评审中，即使观点可能让人不太舒服，我也会直接指出方案中的逻辑漏洞。"
+  },
+  {
+    "id": "Q16",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "把待办清单上的事项逐项划掉、按计划收尾，会给我带来很强的踏实感。"
+  },
+  {
+    "id": "Q17",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "进入一个陌生环境时，我通常很快就能和周围的人熟络起来。"
+  },
+  {
+    "id": "Q18",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "听别人讲述一件事时，我常会顺着话语联想到更深层的隐喻或潜在含义。"
+  },
+  {
+    "id": "Q19",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "我认为公平的核心在于制定清晰统一的标准，并对所有人一视同仁。"
+  },
+  {
+    "id": "Q20",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "在临近截止日期的压力下，我反而常常能激发出更高的专注度与创造力。"
+  },
+  {
+    "id": "Q21",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "相较于认识一大群泛泛之交，我更愿意把精力投入到少数几位深交的朋友身上。"
+  },
+  {
+    "id": "Q22",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "阅读说明书或教程时，我偏爱配有具体操作步骤和实例的内容，而非抽象理论。"
+  },
+  {
+    "id": "Q23",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "当规则与具体人的实际处境冲突时，我倾向于酌情变通以照顾当事人的需要。"
+  },
+  {
+    "id": "Q24",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "如果原本约定好的计划被临时大幅打乱，我往往会感到有些烦躁或不适。"
+  },
+  {
+    "id": "Q25",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "周末如果完全没有外部安排，独自看书、思考或做自己的事会让我非常惬意。"
+  },
+  {
+    "id": "Q26",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "回忆一段经历时，我通常能清晰记得当时的细节、场景布置和具体对话。"
+  },
+  {
+    "id": "Q27",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "团队氛围是否融洽、成员之间是否互相体谅，对我来说与任务效率同样重要。"
+  },
+  {
+    "id": "Q28",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "我习惯提前完成重要工作，尽量避免把事情拖到最后一刻才收尾。"
+  },
+  {
+    "id": "Q29",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "在工作或学习中，我更喜欢开放互动、能随时讨论的协作环境。"
+  },
+  {
+    "id": "Q30",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "我经常会思考“如果换一种完全不同的架构或方式会怎样”，即使现状运行良好。"
+  },
+  {
+    "id": "Q31",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "与人产生分歧时，我更在意把事实和因果关系理清，而不是先顾及面子。"
+  },
+  {
+    "id": "Q32",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "旅行时，我更享受走到哪算哪的随性探索，而不是严格按小时排满行程表。"
+  },
+  {
+    "id": "Q33",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "有开心或新鲜的事发生时，我第一时间就想分享给身边的朋友或同事。"
+  },
+  {
+    "id": "Q34",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "讨论目标时，我会很快把话题拉回到预算、人力和眼下可落地的行动项上。"
+  },
+  {
+    "id": "Q35",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "给出批评意见时，我会格外斟酌措辞，尽量避免伤害对方的自尊与积极性。"
+  },
+  {
+    "id": "Q36",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "我的桌面、文件目录或常用物品通常有固定的归类方式，用完会习惯归位。"
+  },
+  {
+    "id": "Q37",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "相比电话或即兴视频会议，我更偏好用文字消息沟通，这样能有思考的缓冲。"
+  },
+  {
+    "id": "Q38",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "相比处理繁琐重复的细节核对，我更擅长从全局视角提炼核心方向。"
+  },
+  {
+    "id": "Q39",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "选择产品或服务时，我主要看参数对比、性价比与评测数据，较少受品牌故事左右。"
+  },
+  {
+    "id": "Q40",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "我经常同时开展好几件感兴趣的事，并随着兴致或现场反馈在它们之间切换。"
+  },
+  {
+    "id": "Q41",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "在人多喧闹的场合待得太久，即使气氛很融洽，我也会明显感到精力消耗。"
+  },
+  {
+    "id": "Q42",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "我常常凭直觉敏锐地察觉到事情的走向，有时甚至比整理出完整证据更早一步。"
+  },
+  {
+    "id": "Q43",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "别人说我“理性客观、就事论事”，会比说我“善解人意”更让我觉得受到肯定。"
+  },
+  {
+    "id": "Q44",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "在信息尚未搜集充分前，我倾向于暂缓拍板，继续观察和探索更多信息。"
+  },
+  {
+    "id": "Q45",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "在团队里，我往往乐于承担活跃气氛、推动讨论或对外联络的角色。"
+  },
+  {
+    "id": "Q46",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "我对周围环境的细微变化（如光线、声音、布局或实物质感）通常比较敏锐。"
+  },
+  {
+    "id": "Q47",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "如果一个决定逻辑上完全正确，却违背了我内心珍视的价值信念，我仍很难接受。"
+  },
+  {
+    "id": "Q48",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "在做决定时，我倾向于尽早敲定明确结论，这样后续执行才更安心高效。"
+  },
+  {
+    "id": "Q49",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "如果长时间独自面对屏幕或书桌、缺乏与人面对面交流，我会觉得沉闷乏味。"
+  },
+  {
+    "id": "Q50",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "比起谈论日常琐事和具体流水账，我更享受探讨抽象观念、思想或未来蓝图。"
+  },
+  {
+    "id": "Q51",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "在合作中，我很容易注意到他人的情绪波动，并下意识调整自己的沟通方式。"
+  },
+  {
+    "id": "Q52",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "我通常会在前一天晚上或早上先规划好当天要做的重点事项，而不是临时决定。"
+  },
+  {
+    "id": "Q53",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "我不太习惯在刚认识不久的人面前敞开心扉，通常需要较长时间建立信任。"
+  },
+  {
+    "id": "Q54",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "面对宏大的愿景陈述时，如果缺少具体的执行路径，我会觉得有些空泛。"
+  },
+  {
+    "id": "Q55",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "分析问题时，我习惯抽离个人情绪，像旁观者一样审视其中的因果链条。"
+  },
+  {
+    "id": "Q56",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "过于细致僵硬的日程表会让我觉得束手束脚，我更喜欢保留即兴发挥的余地。"
+  },
+  {
+    "id": "Q57",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "比起成为全场瞩目的焦点，我更喜欢在安静的位置观察全局或专注于手头事务。"
+  },
+  {
+    "id": "Q58",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "学习新技能时，亲自动手按步骤演练一遍，比先读一大堆概念原理更容易学会。"
+  },
+  {
+    "id": "Q59",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "在资源有限的情况下，我会优先把资源分配给产出最高、效率最优的环节。"
+  },
+  {
+    "id": "Q60",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "哪怕事先列了计划，执行过程中只要发现更有趣的切入点，我也会毫不犹豫地改道。"
+  },
+  {
+    "id": "Q61",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "表达观点时，我往往是在开口讲述的过程中把自己的思路越说越清晰的。"
+  },
+  {
+    "id": "Q62",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "我喜欢把看似毫不相干的领域联系在一起，从中发现出人意料的共通点。"
+  },
+  {
+    "id": "Q63",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "在公开场合里，为了维护他人的体面与整体和谐，我有时会选择委婉保留不同意见。"
+  },
+  {
+    "id": "Q64",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "我偏爱边界清晰、分工明确的工作方式，不太喜欢职责含糊、边做边摸索的状态。"
+  },
+  {
+    "id": "Q65",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "朋友聚会或团建活动，我通常属于比较积极响应、甚至乐于帮忙张罗的那一类人。"
+  },
+  {
+    "id": "Q66",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "我更注重把握当下正在发生的现实，而不是花大量时间畅想遥远的假设情景。"
+  },
+  {
+    "id": "Q67",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "即使面对亲近的人，如果对方的推论存在明显漏洞，我也很难违心附和。"
+  },
+  {
+    "id": "Q68",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "面对突发变化，我通常能很快顺势应变，反而觉得按部就班太久会有些单调。"
+  },
+  {
+    "id": "Q69",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "完成一项高强度任务后，我更想自己静静待一会儿，而不是立刻去热闹地庆祝。"
+  },
+  {
+    "id": "Q70",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "读文章或看电影时，我常会对作品背后的象征意义和深层主题格外着迷。"
+  },
+  {
+    "id": "Q71",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "对我来说，一份工作能否真正帮助到他人、传递善意，是决定投入度的重要因素。"
+  },
+  {
+    "id": "Q72",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "只要有未完成的重要事项悬在心头，我往往很难彻底放松下来去娱乐休息。"
+  },
+  {
+    "id": "Q73",
+    "dimension": "EI",
+    "pole": "I",
+    "direction": -1,
+    "text": "在需要深度思考或创作时，我更喜欢关掉打扰、独自沉浸在自己的节奏里。"
+  },
+  {
+    "id": "Q74",
+    "dimension": "SN",
+    "pole": "N",
+    "direction": -1,
+    "text": "相比描述“现在是什么样”，我更容易被“未来有可能变成什么样”所吸引。"
+  },
+  {
+    "id": "Q75",
+    "dimension": "TF",
+    "pole": "F",
+    "direction": -1,
+    "text": "回顾重要选择时，我常会问自己“这样做是否问心无愧、是否让在意的人感到温暖”。"
+  },
+  {
+    "id": "Q76",
+    "dimension": "JP",
+    "pole": "J",
+    "direction": 1,
+    "text": "买大件物品或安排重要行程时，我会提前做好攻略并尽早预订妥当。"
+  },
+  {
+    "id": "Q77",
+    "dimension": "EI",
+    "pole": "E",
+    "direction": 1,
+    "text": "我的社交圈往往跨越不同圈层，结识背景各异的新朋友会让我觉得生活很丰富。"
+  },
+  {
+    "id": "Q78",
+    "dimension": "SN",
+    "pole": "S",
+    "direction": 1,
+    "text": "核对报表、合同条款或操作细节时，我能比较敏锐地发现其中的错漏之处。"
+  },
+  {
+    "id": "Q79",
+    "dimension": "TF",
+    "pole": "T",
+    "direction": 1,
+    "text": "评价他人工作成果时，我主要依据客观达成度与专业水准，而不是彼此交情深浅。"
+  },
+  {
+    "id": "Q80",
+    "dimension": "JP",
+    "pole": "P",
+    "direction": -1,
+    "text": "比起严格遵循既定流程，我更喜欢在探索过程中边试错边优化自己的做事方式。"
+  }
+]
