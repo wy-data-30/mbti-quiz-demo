@@ -11,7 +11,8 @@ export default function ResultView({
   answers,
   questions,
   onRestart,
-  onReviewAnswers
+  onReviewAnswers,
+  onNotify
 }) {
   const [copied, setCopied] = useState(false);
   const [showAltDetail, setShowAltDetail] = useState(false);
@@ -34,6 +35,7 @@ export default function ResultView({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      onNotify?.('已复制结果摘要');
       setTimeout(() => setCopied(false), 2400);
     } catch {
       // Fallback for restricted clipboard contexts
@@ -46,6 +48,7 @@ export default function ResultView({
       document.execCommand('copy');
       document.body.removeChild(textarea);
       setCopied(true);
+      onNotify?.('已复制结果摘要');
       setTimeout(() => setCopied(false), 2400);
     }
   };
@@ -64,6 +67,7 @@ export default function ResultView({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    onNotify?.(`已导出 ${scoreResult.type} 结果 JSON`);
   };
 
   const altCandidates = [

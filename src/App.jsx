@@ -29,12 +29,30 @@ export default function App() {
 
   const lastMilestoneRef = useRef(0);
   const hydratedRef = useRef(false);
+  const toastTimerRef = useRef(null);
+  const milestoneTimerRef = useRef(null);
 
   const showToast = (msg) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast(msg);
-    setTimeout(() => {
-      setToast((prev) => (prev === msg ? '' : prev));
-    }, 3200);
+    toastTimerRef.current = setTimeout(() => {
+      setToast('');
+      toastTimerRef.current = null;
+    }, 2600);
+  };
+
+  const triggerMilestoneNotice = (notice) => {
+    if (milestoneTimerRef.current) {
+      clearTimeout(milestoneTimerRef.current);
+      milestoneTimerRef.current = null;
+    }
+    setMilestoneNotice(notice);
+    if (notice && notice.level !== 'complete') {
+      milestoneTimerRef.current = setTimeout(() => {
+        setMilestoneNotice(null);
+        milestoneTimerRef.current = null;
+      }, 3600);
+    }
   };
 
   // 启动时加载分离的 JSON 题库与结果配置，并执行控制台自检 + 恢复本地进度
@@ -160,10 +178,10 @@ export default function App() {
       // 每完成 20 题或全部完成时，触发阶段进度提示
       if (nextCount === questions.length && questions.length > 0) {
         lastMilestoneRef.current = questions.length;
-        setMilestoneNotice(getMilestoneMessage(nextCount, questions.length));
+        triggerMilestoneNotice(getMilestoneMessage(nextCount, questions.length));
       } else if (nextCount > 0 && nextCount % 20 === 0 && nextCount > lastMilestoneRef.current) {
         lastMilestoneRef.current = nextCount;
-        setMilestoneNotice(getMilestoneMessage(nextCount, questions.length));
+        triggerMilestoneNotice(getMilestoneMessage(nextCount, questions.length));
       }
 
       return next;
@@ -191,7 +209,7 @@ export default function App() {
   const hasValidationErrors = questionErrors.length > 0 || resultErrors.length > 0;
 
   return (
-    <div className="app-page">
+    <div className={`app-page ${view === 'quiz' ? 'is-quiz-view' : ''}`}>
       <header className="app-header">
         <div className="app-header-inner">
           <button
@@ -210,8 +228,8 @@ export default function App() {
                 title="启动时已自动校验题库四维题量与正反向对称性（详见浏览器控制台）"
               >
                 {hasValidationErrors
-                  ? '题库自检异常'
-                  : `题库自检通过 · ${selfCheck.questionReport.total} 题`}
+                  ? '题库异常'
+                  : `自检通过 · ${selfCheck.questionReport.total} 题`}
               </span>
             )}
           </div>
@@ -219,12 +237,6 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {toast && (
-          <div className="toast-banner" role="status">
-            {toast}
-          </div>
-        )}
-
         {hasValidationErrors && (
           <div className="validation-alert" role="alert">
             <div className="validation-alert-title">
@@ -288,16 +300,25 @@ export default function App() {
             questions={questions}
             onRestart={handleStartFresh}
             onReviewAnswers={handleReviewAnswers}
+            onNotify={showToast}
           />
         )}
       </main>
 
-      <footer className="app-footer">
-        <p>
-          纯前端本地运行 · 题库位于 <code>public/questions.json</code> · 16 型说明位于{' '}
-          <code>public/results.json</code> · 结果仅供参考与自我探索
-        </p>
-      </footer>
+      {view !== 'quiz' && (
+        <footer className="app-footer">
+          <p>
+            纯前端本地运行 · 题库 <code>public/questions.json</code> · 解读{' '}
+            <code>public/results.json</code> · 仅供参考与自我探索
+          </p>
+        </footer>
+      )}
+
+      {toast && (
+        <div className="toast-floating" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

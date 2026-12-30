@@ -9,7 +9,7 @@ export function getMilestoneMessage(answeredCount, totalCount) {
     return {
       level: 'complete',
       title: `全部 ${totalCount} 题已作答完成`,
-      desc: '所有维度数据已采集完整，点击下方按钮即可查看你的 MBTI 详细报告。'
+      desc: '点击下方按钮即可查看你的 MBTI 详细报告。'
     };
   }
 
@@ -21,11 +21,11 @@ export function getMilestoneMessage(answeredCount, totalCount) {
   const remaining = totalCount - answeredCount;
   const totalBlocks = Math.ceil(totalCount / SEGMENT_SIZE);
 
-  let desc = `已完成第 ${completedBlocks}/${totalBlocks} 阶段（${percent}%），继续凭第一直觉选择即可。`;
+  let desc = `已完成第 ${completedBlocks}/${totalBlocks} 阶段（${percent}%），继续凭第一直觉作答。`;
   if (percent >= 45 && percent <= 55) {
-    desc = `进度已过半（${percent}%），保持稳定节奏，还剩 ${remaining} 题。`;
+    desc = `进度已过半（${percent}%），保持节奏，还剩 ${remaining} 题。`;
   } else if (remaining <= SEGMENT_SIZE) {
-    desc = `进入最后冲刺阶段！仅剩 ${remaining} 题，马上为你生成四维深度报告。`;
+    desc = `最后冲刺！仅剩 ${remaining} 题，专属报告即将揭晓。`;
   }
 
   return {
@@ -40,8 +40,7 @@ export default function SegmentedProgress({
   totalCount,
   answeredCount,
   currentIndex,
-  milestoneNotice,
-  onDismissMilestone
+  onOpenOverview
 }) {
   const segmentCount = Math.max(1, Math.ceil(totalCount / SEGMENT_SIZE));
   const currentStage = Math.min(segmentCount, Math.floor(currentIndex / SEGMENT_SIZE) + 1);
@@ -69,16 +68,24 @@ export default function SegmentedProgress({
   return (
     <div className="progress-panel">
       <div className="progress-header">
-        <div className="progress-stage">
-          <span className="stage-pill">
-            第 {currentStage} / {segmentCount} 阶段
+        <button
+          type="button"
+          className="progress-trigger"
+          onClick={onOpenOverview}
+          aria-label="打开题号总览抽屉"
+          title="点击查看或跳转全部题号"
+        >
+          <span className="progress-counter">
+            <strong>{currentIndex + 1}</strong>
+            <span className="progress-slash">/</span>
+            <span>{totalCount}</span>
           </span>
-          <span className="progress-meta">
-            当前第 <strong>{currentIndex + 1}</strong> 题 · 共 {totalCount} 题
-          </span>
-        </div>
+          <span className="stage-pill">阶段 {currentStage}/{segmentCount}</span>
+          <span className="progress-trigger-caret" aria-hidden="true">▾</span>
+        </button>
+
         <div className="progress-stats">
-          <span>已作答 {answeredCount}/{totalCount}</span>
+          <span className="progress-answered">已答 {answeredCount} 题</span>
           <strong className="progress-pct">{overallPercent}%</strong>
         </div>
       </div>
@@ -110,28 +117,6 @@ export default function SegmentedProgress({
           </div>
         ))}
       </div>
-
-      {milestoneNotice && (
-        <div className={`milestone-banner ${milestoneNotice.level === 'complete' ? 'is-complete' : ''}`}>
-          <div className="milestone-content">
-            <span className="milestone-dot" aria-hidden="true" />
-            <div>
-              <div className="milestone-title">{milestoneNotice.title}</div>
-              <div className="milestone-desc">{milestoneNotice.desc}</div>
-            </div>
-          </div>
-          {onDismissMilestone && (
-            <button
-              type="button"
-              className="milestone-close"
-              onClick={onDismissMilestone}
-              aria-label="关闭阶段提示"
-            >
-              ×
-            </button>
-          )}
-        </div>
-      )}
     </div>
   );
 }
