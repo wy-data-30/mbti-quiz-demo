@@ -18,6 +18,8 @@ export default function QuizView({
   const [showOverview, setShowOverview] = useState(false);
   const [pendingValue, setPendingValue] = useState(null);
   const advanceTimerRef = useRef(null);
+  const isTransitioningRef = useRef(false);
+  const isSubmittingRef = useRef(false);
 
   const totalCount = questions.length;
   const currentQuestion = questions[currentIndex];
@@ -27,14 +29,17 @@ export default function QuizView({
   const isLastQuestion = currentIndex === totalCount - 1;
   const firstUnansweredIndex = questions.findIndex((q) => answers[q.id] === undefined);
 
-  // 切题时重置临时高亮并清理待执行的跳转定时器
+  // 切题时重置临时高亮、解除防连点锁并清理待执行的跳转定时器
   useEffect(() => {
     setPendingValue(null);
+    isTransitioningRef.current = false;
+    isSubmittingRef.current = false;
     return () => {
       if (advanceTimerRef.current) {
         clearTimeout(advanceTimerRef.current);
         advanceTimerRef.current = null;
       }
+      isTransitioningRef.current = false;
     };
   }, [currentIndex]);
 
@@ -59,6 +64,7 @@ export default function QuizView({
       clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = null;
     }
+    isTransitioningRef.current = false;
   };
 
   const handleGoPrev = () => {
@@ -68,23 +74,37 @@ export default function QuizView({
   };
 
   const handleGoNext = () => {
-    if (isLastQuestion || currentAnswer === undefined) return;
+    if (isLastQuestion || currentAnswer === undefined || isTransitioningRef.current) return;
     clearPendingAdvance();
     onNavigate(currentIndex + 1);
   };
 
+  const handleSafeSubmit = () => {
+    if (isSubmittingRef.current || isTransitioningRef.current) return;
+    isSubmittingRef.current = true;
+    onSubmitResult();
+  };
+
   const handleChoose = (value) => {
-    if (!currentQuestion) return;
-    clearPendingAdvance();
+    if (!currentQuestion || isTransitioningRef.current || isSubmittingRef.current) return;
 
     setPendingValue(value);
     onSelectAnswer(currentQuestion.id, value);
 
-    // 无论是首次作答还是返回修改旧题，选中后均给予 ~225ms 高亮反馈后平滑进入下一题
+    // 225ms 自动跳转期间加严格防连点锁，防止连点同一位置连续跳题
     if (!isLastQuestion) {
+      isTransitioningRef.current = true;
       advanceTimerRef.current = setTimeout(() => {
         advanceTimerRef.current = null;
+        isTransitioningRef.current = false;
         onNavigate(currentIndex + 1);
+      }, AUTO_ADVANCE_MS);
+    } else {
+      // 第 80 题给予短暂防抖锁，防止快速连点触发误操作
+      isTransitioningRef.current = true;
+      advanceTimerRef.current = setTimeout(() => {
+        advanceTimerRef.current = null;
+        isTransitioningRef.current = false;
       }, AUTO_ADVANCE_MS);
     }
   };
@@ -124,7 +144,7 @@ export default function QuizView({
       if (e.key === 'Enter') {
         if (isLastQuestion && allAnswered) {
           e.preventDefault();
-          onSubmitResult();
+          handleSafeSubmit();
         } else if (!isLastQuestion && currentAnswer !== undefined) {
           e.preventDefault();
           handleGoNext();
@@ -263,7 +283,7 @@ export default function QuizView({
             <button
               type="button"
               className="btn btn-primary quiz-submit-btn"
-              onClick={onSubmitResult}
+              onClick={handleSafeSubmit}
             >
               生成测评报告
             </button>

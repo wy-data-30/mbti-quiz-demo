@@ -1511,6 +1511,104 @@ kbd {
   margin-top: 2px;
 }
 
+/* ==================== Share Card Preview Modal ==================== */
+.share-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(26, 32, 38, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.16s ease;
+}
+
+.share-modal-panel {
+  width: 100%;
+  max-width: 440px;
+  max-height: 92dvh;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: sheetRise 0.2s ease;
+}
+
+.share-modal-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.share-modal-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.share-modal-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.share-preview-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 18px;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.share-preview-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(26, 32, 38, 0.1);
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+}
+
+.share-modal-footer {
+  padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.share-save-tip {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.share-modal-actions {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 10px;
+}
+
+.share-download-btn {
+  width: 100%;
+}
+
 /* ==================== Animations ==================== */
 @keyframes fadeIn {
   from {
@@ -1672,6 +1770,7 @@ kbd {
   .quiz-action-bar {
     flex-shrink: 0;
     padding-top: 2px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
   }
 
   .quiz-prev-btn {
@@ -1695,7 +1794,7 @@ kbd {
     max-width: 100%;
     max-height: 78dvh;
     border-radius: 20px 20px 0 0;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   .sheet-handle {
@@ -1803,7 +1902,13 @@ kbd {
     gap: 8px;
   }
 
-  .result-actions > .btn {
+  .result-actions > .result-share-btn {
+    grid-column: 1 / -1;
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .result-actions > .btn:not(.result-share-btn) {
     padding: 10px 10px;
     font-size: 13.5px;
   }
@@ -1811,6 +1916,25 @@ kbd {
   .result-actions .restart-confirm {
     grid-column: 1 / -1;
     justify-content: space-between;
+  }
+
+  .share-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .share-modal-panel {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .share-preview-stage {
+    padding: 12px 16px;
+  }
+
+  .share-preview-img {
+    max-width: 310px;
   }
 
   .section-title {

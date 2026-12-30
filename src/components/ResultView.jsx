@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   buildResultExportPayload,
   formatResultSummaryText,
   normalizeList
 } from '../utils/scoring.js';
+import { generateShareCardDataUrl } from '../utils/shareCard.js';
 
 export default function ResultView({
   scoreResult,
@@ -18,6 +19,46 @@ export default function ResultView({
   const [showAltDetail, setShowAltDetail] = useState(false);
   const [selectedAltType, setSelectedAltType] = useState(scoreResult.closestAlternative.type);
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [shareImageUrl, setShareImageUrl] = useState('');
+  const [showShareModal, setShowShareModal] = useState(false);
+
+  useEffect(() => {
+    if (!showShareModal) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setShowShareModal(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [showShareModal]);
+
+  const handleOpenShareCard = () => {
+    try {
+      const dataUrl = generateShareCardDataUrl(scoreResult, resultsMap);
+      setShareImageUrl(dataUrl);
+      setShowShareModal(true);
+      onNotify?.('分享图已生成');
+    } catch (err) {
+      console.error('[MBTI ShareCard] 生成分享图失败：', err);
+      onNotify?.('分享图生成失败，请重试');
+    }
+  };
+
+  const handleDownloadShareCard = () => {
+    if (!shareImageUrl) return;
+    const a = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = shareImageUrl;
+    a.download = `mbti-share-${scoreResult.type}-${dateStamp}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    onNotify?.('已触发图片保存');
+  };
 
   const primaryProfile = resultsMap?.[scoreResult.type] || {};
   const altType = selectedAltType || scoreResult.closestAlternative.type;
@@ -102,8 +143,15 @@ export default function ResultView({
         <p className="result-summary">{primaryProfile.summary}</p>
 
         <div className="result-actions">
-          <button type="button" className="btn btn-primary" onClick={handleCopySummary}>
-            {copied ? '✓ 已复制结果摘要' : '一键复制结果摘要'}
+          <button
+            type="button"
+            className="btn btn-primary result-share-btn"
+            onClick={handleOpenShareCard}
+          >
+            生成分享图
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={handleCopySummary}>
+            {copied ? '✓ 已复制摘要' : '一键复制结果摘要'}
           </button>
           <button type="button" className="btn btn-secondary" onClick={handleExportJson}>
             导出结果 JSON
@@ -392,6 +440,63 @@ export default function ResultView({
           </ul>
         </div>
       </div>
+      {/* 分享图预览弹窗（渲染真正 <img> 兼容手机/微信长按保存） */}
+      {showShareModal && shareImageUrl && (
+        <div
+          className="share-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="MBTI 分享图预览"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowShareModal(false);
+          }}
+        >
+          <div className="share-modal-panel">
+            <div className="share-modal-header">
+              <div>
+                <h3 className="share-modal-title">MBTI 结果分享图</h3>
+                <p className="share-modal-sub">1080 × 1620 高清 PNG · 原生绘制</p>
+              </div>
+              <button
+                type="button"
+                className="sheet-close-btn"
+                onClick={() => setShowShareModal(false)}
+                aria-label="关闭分享图预览"
+              >
+                关闭
+              </button>
+            </div>
+
+            <div className="share-preview-stage">
+              <img
+                src={shareImageUrl}
+                alt={`${scoreResult.type} ${primaryProfile.title || ''} MBTI 测评分享图`}
+                className="share-preview-img"
+              />
+            </div>
+
+            <div className="share-modal-footer">
+              <p className="share-save-tip">手机/微信内可直接长按上方图片保存或转发</p>
+              <div className="share-modal-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary share-download-btn"
+                  onClick={handleDownloadShareCard}
+                >
+                  保存图片
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setShowShareModal(false)}
+                >
+                  返回结果
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
