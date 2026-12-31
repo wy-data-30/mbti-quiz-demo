@@ -187,17 +187,30 @@ export function formatResultSummaryText(scoreResult, resultsMap) {
   if (profile.summary) {
     lines.push(`三、类型概览`, profile.summary, '');
   }
+  if (profile.cognitiveStack || profile.innerContrast || profile.stressMode) {
+    lines.push('四、深层画像');
+    if (profile.cognitiveStack) {
+      lines.push(`  · 认知功能栈：${profile.cognitiveStack}`);
+    }
+    if (profile.innerContrast) {
+      lines.push(`  · 外在人设 vs 内心 OS：${profile.innerContrast}`);
+    }
+    if (profile.stressMode) {
+      lines.push(`  · 电量告急 / 压力状态：${profile.stressMode}`);
+    }
+    lines.push('');
+  }
   if (strengths) {
-    lines.push(`四、核心优势`, strengths, '');
+    lines.push(`五、核心优势`, strengths, '');
   }
   if (blindspots) {
-    lines.push(`五、潜在盲点`, blindspots, '');
+    lines.push(`六、潜在盲点`, blindspots, '');
   }
   if (profile.workStyle) {
-    lines.push(`六、工作与协作风格`, Array.isArray(profile.workStyle) ? profile.workStyle.join('\n') : profile.workStyle, '');
+    lines.push(`七、工作与协作风格`, Array.isArray(profile.workStyle) ? profile.workStyle.join('\n') : profile.workStyle, '');
   }
   if (advice) {
-    lines.push(`七、成长建议`, advice);
+    lines.push(`八、成长建议`, advice);
   }
 
   return lines.join('\n').trim();

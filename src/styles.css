@@ -1407,6 +1407,100 @@ kbd {
   color: var(--ink-secondary);
 }
 
+.alt-contrast-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.alt-contrast-note strong {
+  color: var(--ink);
+}
+
+/* Deep Insights Card (Cognitive Stack / Contrast / Stress Mode) */
+.insight-head {
+  margin-bottom: 16px;
+}
+
+.insight-block {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.insight-block.is-stack {
+  margin-bottom: 14px;
+  background: #f8f9fe;
+  border-color: var(--accent-border);
+}
+
+.insight-block.is-stress {
+  background: #fffdf7;
+  border-color: var(--warning-border);
+}
+
+.insight-block-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.insight-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.insight-tag.is-stack {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.insight-tag.is-contrast {
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+}
+
+.insight-tag.is-stress {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+}
+
+.stack-formula {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.insight-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.insight-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 .alt-detail-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2011,9 +2105,28 @@ kbd {
   }
 
   .alt-detail-grid,
-  .two-col-grid {
+  .two-col-grid,
+  .insight-pair-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .insight-block {
+    padding: 14px;
+  }
+
+  .insight-block.is-stack {
+    margin-bottom: 12px;
+  }
+
+  .stack-formula {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .insight-body {
+    font-size: 13.8px;
+    line-height: 1.7;
   }
 
   .milestone-toast {

@@ -72,7 +72,7 @@ if (fs.existsSync(resultsPath)) {
     const resReport = validateResults(results);
     console.log(`\n[结果配置] ${path.relative(rootDir, resultsPath)}`);
     if (resReport.valid) {
-      console.log('16 型人格说明与必填字段校验：通过 ✓');
+      console.log('16 型人格说明与必填字段（含八维功能栈、反差画像、压力状态）校验：通过 ✓');
     } else {
       hasError = true;
       console.error('16 型结果配置校验失败：');

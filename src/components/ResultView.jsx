@@ -71,6 +71,16 @@ export default function ResultView({
     ? primaryProfile.workStyle.join('\n')
     : primaryProfile.workStyle || '';
 
+  const rawStack = typeof primaryProfile.cognitiveStack === 'string'
+    ? primaryProfile.cognitiveStack.trim()
+    : '';
+  const stackSplitIndex = rawStack.search(/[｜|]/);
+  const stackFormula = stackSplitIndex > -1 ? rawStack.slice(0, stackSplitIndex).trim() : '';
+  const stackDesc = stackSplitIndex > -1 ? rawStack.slice(stackSplitIndex + 1).trim() : rawStack;
+  const hasDeepInsights = Boolean(
+    rawStack || primaryProfile.innerContrast || primaryProfile.stressMode
+  );
+
   const handleCopySummary = async () => {
     const text = formatResultSummaryText(scoreResult, resultsMap);
     try {
@@ -378,6 +388,12 @@ export default function ResultView({
             {altType !== scoreResult.closestAlternative.type && altProfile.summary && (
               <p className="alt-detail-summary">{altProfile.summary}</p>
             )}
+            {altProfile.innerContrast && (
+              <p className="alt-contrast-note">
+                <strong>内外反差：</strong>
+                {altProfile.innerContrast}
+              </p>
+            )}
             <div className="alt-detail-grid">
               <div>
                 <h4>核心优势</h4>
@@ -399,6 +415,54 @@ export default function ResultView({
           </div>
         )}
       </div>
+
+      {/* 深层画像：荣格八维、外在反差与压力状态 */}
+      {hasDeepInsights && (
+        <div className="result-card insight-card">
+          <div className="section-head insight-head">
+            <div>
+              <h2 className="section-title">深层画像 · 认知底色与真实反差</h2>
+              <p className="section-sub">
+                结合荣格八维功能栈，看清你的默认驱动、外在人设反差以及低电量时的典型状态。
+              </p>
+            </div>
+          </div>
+
+          {rawStack && (
+            <div className="insight-block is-stack">
+              <div className="insight-block-head">
+                <span className="insight-tag is-stack">荣格八维功能栈</span>
+                {stackFormula && (
+                  <span className="stack-formula">{stackFormula}</span>
+                )}
+              </div>
+              <p className="insight-body">{stackDesc}</p>
+            </div>
+          )}
+
+          {(primaryProfile.innerContrast || primaryProfile.stressMode) && (
+            <div className="insight-pair-grid">
+              {primaryProfile.innerContrast && (
+                <div className="insight-block is-contrast">
+                  <div className="insight-block-head">
+                    <span className="insight-tag is-contrast">外在人设 vs 内心 OS</span>
+                  </div>
+                  <p className="insight-body">{primaryProfile.innerContrast}</p>
+                </div>
+              )}
+
+              {primaryProfile.stressMode && (
+                <div className="insight-block is-stress">
+                  <div className="insight-block-head">
+                    <span className="insight-tag is-stress">电量告急 · 压力状态</span>
+                  </div>
+                  <p className="insight-body">{primaryProfile.stressMode}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 核心优势与潜在盲点 */}
       <div className="two-col-grid">

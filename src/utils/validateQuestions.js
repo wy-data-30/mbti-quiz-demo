@@ -188,7 +188,15 @@ export function validateQuestions(questions) {
  */
 export function validateResults(results) {
   const errors = [];
-  const requiredFields = ['title', 'summary', 'strengths', 'blindspots', 'workStyle', 'advice'];
+  const requiredStringFields = [
+    'title',
+    'summary',
+    'cognitiveStack',
+    'innerContrast',
+    'stressMode',
+    'workStyle'
+  ];
+  const requiredListOrStringFields = ['strengths', 'blindspots', 'advice'];
 
   if (!results || typeof results !== 'object' || Array.isArray(results)) {
     return { valid: false, errors: ['results.json 必须是以 16 型代码为键的对象。'] };
@@ -200,15 +208,23 @@ export function validateResults(results) {
       errors.push(`results.json 缺少类型 "${type}" 的说明。`);
       continue;
     }
-    for (const field of requiredFields) {
+
+    for (const field of requiredStringFields) {
       const val = entry[field];
-      const missing =
-        val === undefined ||
-        val === null ||
-        (typeof val === 'string' && !val.trim()) ||
-        (Array.isArray(val) && val.length === 0);
-      if (missing) {
-        errors.push(`results.json 中 "${type}" 缺少有效字段 "${field}"。`);
+      if (typeof val !== 'string' || !val.trim()) {
+        errors.push(`results.json 中 "${type}" 缺少有效的字符串字段 "${field}"。`);
+      }
+    }
+
+    for (const field of requiredListOrStringFields) {
+      const val = entry[field];
+      const isValidString = typeof val === 'string' && val.trim().length > 0;
+      const isValidArray =
+        Array.isArray(val) &&
+        val.length > 0 &&
+        val.every((item) => typeof item === 'string' && item.trim().length > 0);
+      if (!isValidString && !isValidArray) {
+        errors.push(`results.json 中 "${type}" 缺少有效的列表字段 "${field}"。`);
       }
     }
   }
